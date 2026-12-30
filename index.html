@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking Lot System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Parking Lot System</h1>
+        <h2>Vehicle Entry Form</h2>
+        <form id="parkingForm">
+            <label>Vehicle Number</label>
+            <input type="text" id="vehicleNumber" required>
+            <label>Vehicle Type</label>
+            <select id="vehicleType">
+                <option value="20">Car - Rs.20/hour</option>
+                <option value="10">Bike - Rs.10/hour</option>
+                <option value="30">SUV - Rs.30/hour</option>
+                <option value="50">Truck - Rs.50/hour</option>
+            </select>
+            <label>Entry Time</label>
+            <input type="datetime-local" id="entryTime">
+            <label>Exit Time</label>
+            <input type="datetime-local" id="exitTime" required>
+            <button type="button" onclick="calculateParking()">Calculate Parking</button>
+        </form>
+        <h2>Extra Services</h2>
+        <div id="services">
+            <label><input type="checkbox" value="100" id="carWash"> Car Wash - Rs.100</label>
+            <input type="number" id="carQty" value="1" min="1">
+            <label><input type="checkbox" value="50" id="bikeWash"> Bike Wash - Rs.50</label>
+            <input type="number" id="bikeQty" value="1" min="1">
+            <label><input type="checkbox" value="300" id="oilChange"> Oil Change - Rs.300</label>
+            <input type="number" id="oilQty" value="1" min="1">
+            <label><input type="checkbox" value="50" id="tireCheck"> Tire Check - Rs.50</label>
+            <input type="number" id="tireQty" value="1" min="1">
+        </div>
+        <button onclick="generateInvoice()">Generate Invoice</button>
+        <div id="result"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
